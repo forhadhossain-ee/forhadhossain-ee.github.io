@@ -1930,3 +1930,47 @@ footer a:hover { color: var(--signal) !important; }
     .reveal { opacity: 1; transform: none; transition: none; }
     .nav__indicator { transition: none; }
 }
+
+
+/* ============================================================
+   CINEMATIC SCROLL HERO — branch-only portfolio redesign
+   ============================================================ */
+.cinematic-scroll{position:relative;height:285vh;background:#061b1a;color:#f4f1e9}
+.cinematic-stage{position:sticky;top:0;height:100svh;min-height:620px;overflow:hidden;isolation:isolate;background:#061b1a}
+.cinematic-backdrop{position:absolute;inset:0;z-index:-3;background-image:url('../assets/hero/hero-scenes.svg');background-size:300% 100%;background-position:0% center;background-repeat:no-repeat;transform:scale(1.015);will-change:background-position;transition:background-position .12s linear}
+.cinematic-shade{position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,rgba(3,17,17,.88) 0%,rgba(3,17,17,.66) 43%,rgba(3,17,17,.12) 100%),linear-gradient(0deg,rgba(3,17,17,.76),transparent 34%,rgba(3,17,17,.24));}
+.cinematic-topline,.cinematic-bottom{position:absolute;left:clamp(24px,6vw,96px);right:clamp(24px,6vw,96px);display:flex;align-items:center;justify-content:space-between;z-index:2}
+.cinematic-topline{top:calc(92px + 2vh);font-size:11px;letter-spacing:.22em;font-weight:700;color:rgba(244,241,233,.82)}
+.cinematic-counter{font-variant-numeric:tabular-nums;color:rgba(244,241,233,.6);letter-spacing:.14em}
+.cinematic-counter b{color:#d8b66d;font-size:15px}
+.cinematic-copy{position:absolute;left:clamp(24px,10vw,160px);top:50%;transform:translateY(-43%);width:min(660px,76vw);z-index:1}
+.cinematic-panel{position:absolute;inset:0;opacity:0;transform:translateY(22px);pointer-events:none;transition:opacity .55s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.cinematic-panel.is-active{position:relative;opacity:1;transform:translateY(0);pointer-events:auto}
+.cinematic-kicker{font-size:11px;letter-spacing:.2em;color:#d8b66d;font-weight:700;margin:0 0 22px}
+.cinematic-panel h1,.cinematic-panel h2{font-family:var(--f-display);font-size:clamp(42px,6.3vw,88px);line-height:.99;letter-spacing:-.055em;font-weight:700;margin:0 0 24px;color:#f4f1e9}
+.cinematic-panel h1 em,.cinematic-panel h2 em{font-style:normal;color:#d8b66d}
+.cinematic-panel>p:not(.cinematic-kicker){max-width:510px;font-size:clamp(15px,1.35vw,19px);line-height:1.75;color:rgba(244,241,233,.78);margin:0 0 30px}
+.cinematic-caption{font-size:9px;letter-spacing:.16em;color:rgba(244,241,233,.56);font-weight:700}
+.cinematic-bottom{bottom:38px}
+.cinematic-cta{display:inline-flex;gap:34px;align-items:center;padding:14px 19px;border:1px solid rgba(216,182,109,.7);color:#f4f1e9;text-decoration:none;font-size:12px;letter-spacing:.08em;text-transform:uppercase;transition:background .25s,color .25s}
+.cinematic-cta:hover{background:#d8b66d;color:#10211c}
+.cinematic-cta span{font-size:18px}
+.cinematic-scrollhint,.cinematic-social{display:flex;align-items:center;gap:12px;color:rgba(244,241,233,.68);font-size:9px;letter-spacing:.18em;text-decoration:none}
+.scroll-line{height:1px;width:38px;background:#d8b66d;display:inline-block}
+.cinematic-progress{position:absolute;bottom:0;left:0;right:0;height:2px;background:rgba(255,255,255,.12);z-index:3}
+.cinematic-progress span{display:block;height:100%;width:0;background:#d8b66d;transform-origin:left}
+@media(max-width:700px){
+ .cinematic-scroll{height:250vh}.cinematic-stage{min-height:560px}
+ .cinematic-backdrop{background-size:auto 100%;background-position:0% center}
+ .cinematic-shade{background:linear-gradient(90deg,rgba(3,17,17,.84),rgba(3,17,17,.34)),linear-gradient(0deg,rgba(3,17,17,.8),transparent 55%)}
+ .cinematic-topline{top:82px}.cinematic-copy{left:26px;width:calc(100% - 52px);top:48%}
+ .cinematic-panel h1,.cinematic-panel h2{font-size:clamp(42px,12vw,64px)}
+ .cinematic-panel>p:not(.cinematic-kicker){font-size:15px;max-width:360px}
+ .cinematic-caption{font-size:8px;line-height:1.7}
+ .cinematic-bottom{left:26px;right:26px;bottom:26px}
+ .cinematic-scrollhint{display:none}.cinematic-social{font-size:8px}
+}
+@media(prefers-reduced-motion:reduce){
+ .cinematic-panel,.cinematic-backdrop{transition:none!important}
+ .cinematic-scroll{height:100svh}
+}
