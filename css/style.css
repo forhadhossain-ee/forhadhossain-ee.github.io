@@ -1937,7 +1937,7 @@ footer a:hover { color: var(--signal) !important; }
    ============================================================ */
 .cinematic-scroll{position:relative;height:285vh;background:#061b1a;color:#f4f1e9}
 .cinematic-stage{position:sticky;top:0;height:calc(100svh - 104px);min-height:620px;overflow:hidden;isolation:isolate;background:#061b1a}
-.cinematic-backdrop{position:absolute;inset:0;z-index:0;background-image:url('../assets/hero/hero-scenes.svg');background-size:300% 100%;background-position:0% center;background-repeat:no-repeat;transform:scale(1.015);will-change:background-position;transition:background-position .12s linear}
+.cinematic-backdrop{position:absolute;inset:0;z-index:0;background-image:url('../assets/hero/hero-scenes.svg');background-size:100% 100%;background-position:center center;background-repeat:no-repeat;transform:scale(1.015);will-change:background-position;transition:background-position .12s linear}
 .cinematic-shade{position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(3,17,17,.52) 0%,rgba(3,17,17,.30) 43%,rgba(3,17,17,.08) 100%),linear-gradient(0deg,rgba(3,17,17,.58),transparent 40%,rgba(3,17,17,.10));}
 .cinematic-topline,.cinematic-bottom{position:absolute;left:clamp(24px,6vw,96px);right:clamp(24px,6vw,96px);display:flex;align-items:center;justify-content:space-between;z-index:2}
 .cinematic-topline{top:calc(92px + 2vh);font-size:11px;letter-spacing:.22em;font-weight:700;color:rgba(244,241,233,.82)}
