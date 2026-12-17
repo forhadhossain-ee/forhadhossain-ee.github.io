@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 900" role="img" aria-label="Three connected scenes: electrical power infrastructure, engineering plans, and a digital technology workspace">
+<defs>
+ <linearGradient id="night" x2="0" y2="1"><stop stop-color="#071e20"/><stop offset="1" stop-color="#071411"/></linearGradient>
+ <linearGradient id="dusk" x2="0" y2="1"><stop stop-color="#102f39"/><stop offset=".62" stop-color="#b97843"/><stop offset="1" stop-color="#101d1c"/></linearGradient>
+ <linearGradient id="amber" x2="0" y2="1"><stop stop-color="#f6c779"/><stop offset="1" stop-color="#a55c31"/></linearGradient>
+ <linearGradient id="screen" x2="1" y2="1"><stop stop-color="#143b3a"/><stop offset="1" stop-color="#06191b"/></linearGradient>
+ <linearGradient id="glass" x2="0" y2="1"><stop stop-color="#183d48"/><stop offset="1" stop-color="#091c22"/></linearGradient>
+ <pattern id="grid" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M34 0H0V34" fill="none" stroke="#6fb5a0" stroke-opacity=".12" stroke-width="1"/></pattern>
+ <filter id="glow"><feGaussianBlur stdDeviation="5"/></filter>
+</defs>
+<!-- SCENE 1: power infrastructure -->
+<g>
+ <rect width="600" height="900" fill="url(#dusk)"/>
+ <circle cx="420" cy="520" r="86" fill="#f1b86b" opacity=".22" filter="url(#glow)"/>
+ <circle cx="420" cy="520" r="35" fill="#f2bd79" opacity=".8"/>
+ <path d="M0 580L600 560V900H0Z" fill="#0b1b1a"/>
+ <path d="M0 650Q180 620 360 660T600 640V900H0Z" fill="#122927"/>
+ <path d="M0 745L600 690M0 790L600 740M0 840L600 790" stroke="#b17c4c" stroke-opacity=".3" stroke-width="2"/>
+ <g stroke="#152a2b" stroke-width="7" fill="none"><path d="M120 130L42 740M120 130L202 740M64 560H180M52 655H190M85 390H156M75 300H166M42 740L202 740"/><path d="M120 130L70 300H170Z"/><path d="M500 90L430 720M500 90L570 720M450 530H550M440 620H560M465 300H535"/></g>
+ <g stroke="#e5c18a" stroke-opacity=".72" stroke-width="2" fill="none"><path d="M0 180Q120 130 245 175T600 130"/><path d="M0 230Q120 180 245 225T600 180"/><path d="M0 270Q120 220 245 265T600 220"/></g>
+ <g stroke="#d9a766" stroke-width="4" fill="none"><path d="M245 650V500H370V650M260 500V470H350V500M270 470V445H340V470M245 535H370M245 580H370M280 500V650M335 500V650"/></g>
+ <g fill="#f5c47b"><circle cx="255" cy="510" r="5"/><circle cx="360" cy="510" r="5"/><circle cx="255" cy="590" r="5"/><circle cx="360" cy="590" r="5"/></g>
+ <path d="M0 0H600V900H0Z" fill="url(#grid)" opacity=".35"/>
+</g>
+<!-- SCENE 2: engineering desk and plans -->
+<g transform="translate(600)">
+ <rect width="600" height="900" fill="url(#night)"/>
+ <rect width="600" height="900" fill="url(#grid)" opacity=".55"/>
+ <g opacity=".75"><path d="M0 180H600M0 260H600M0 340H600" stroke="#b58b5b" stroke-opacity=".22"/><circle cx="500" cy="150" r="90" fill="#d18c4b" opacity=".08"/></g>
+ <path d="M0 570L600 510V900H0Z" fill="#172c29"/>
+ <path d="M-40 640L600 560L640 760L0 850Z" fill="#d6c4a2"/>
+ <path d="M0 685L600 605M30 760L590 680M80 830L570 760" stroke="#637e70" stroke-opacity=".55" stroke-width="2"/>
+ <g stroke="#587c70" stroke-width="2" fill="none" opacity=".8"><path d="M80 650L180 630L220 710L120 730Z M260 620L400 600L450 680L300 700Z"/><path d="M120 730V800M220 710V780M300 700V780M450 680V760"/></g>
+ <g transform="translate(250 170)"><path d="M0 100L260 40L280 300L15 355Z" fill="#081518" stroke="#b98c5c" stroke-width="8"/><path d="M18 118L248 70L264 275L30 320Z" fill="url(#screen)"/><path d="M40 145L235 105M40 180L235 140M40 215L235 175M40 250L235 210" stroke="#58b89c" stroke-opacity=".55" stroke-width="2"/><path d="M100 125V285M165 110V270M220 100V255" stroke="#58b89c" stroke-opacity=".35"/><path d="M0 100L-70 340L290 300L280 300Z" fill="#b68c5e"/></g>
+ <g transform="translate(65 300)"><path d="M0 80Q10 0 110 10Q190 15 190 100L175 170H25Z" fill="#c4b89d"/><path d="M30 82Q45 35 95 35Q145 35 160 88" fill="none" stroke="#f3e3c4" stroke-width="10"/><path d="M30 165H175L160 185H42Z" fill="#827a68"/></g>
+ <g stroke="#d9a96b" stroke-width="3" fill="none"><path d="M30 530L530 460M40 550L540 480"/><path d="M50 520l18 25m40-33 18 25m40-33 18 25m40-33 18 25"/></g>
+</g>
+<!-- SCENE 3: connected technology city -->
+<g transform="translate(1200)">
+ <rect width="600" height="900" fill="url(#night)"/>
+ <rect width="600" height="900" fill="url(#grid)" opacity=".45"/>
+ <circle cx="420" cy="250" r="170" fill="#2c9d8b" opacity=".1" filter="url(#glow)"/>
+ <path d="M0 600L600 560V900H0Z" fill="#101e1d"/>
+ <g fill="url(#glass)" stroke="#4c8177" stroke-opacity=".6">
+  <path d="M20 290H100V650H20Z"/><path d="M110 180H205V640H110Z"/><path d="M215 260H300V620H215Z"/><path d="M310 110H400V600H310Z"/><path d="M410 230H500V580H410Z"/><path d="M510 160H590V620H510Z"/>
+ </g>
+ <g fill="#d5a76c" opacity=".8"><path d="M35 320h12v18H35zm30 0h12v18H65zm30 0h12v18H95zM130 220h12v18h-12zm32 0h12v18h-12zm-32 45h12v18h-12zm32 0h12v18h-12zM330 150h12v18h-12zm30 0h12v18h-12zm-30 40h12v18h-12zm30 0h12v18h-12z"/></g>
+ <g transform="translate(90 340)"><rect x="0" y="0" width="430" height="260" rx="12" fill="#071313" stroke="#c59a61" stroke-width="5"/><rect x="18" y="18" width="394" height="220" rx="5" fill="url(#screen)"/><path d="M35 60H390M35 95H390M35 130H390M35 165H390" stroke="#4d9d89" stroke-opacity=".45"/><circle cx="220" cy="130" r="68" fill="none" stroke="#6ac6a9" stroke-width="2"/><ellipse cx="220" cy="130" rx="68" ry="28" fill="none" stroke="#6ac6a9" stroke-width="2"/><ellipse cx="220" cy="130" rx="28" ry="68" fill="none" stroke="#6ac6a9" stroke-width="2"/><g fill="#e2b66f"><circle cx="220" cy="62" r="5"/><circle cx="285" cy="130" r="5"/><circle cx="155" cy="130" r="5"/><circle cx="220" cy="198" r="5"/></g><path d="M220 130L285 130M220 130L155 130M220 130V62" stroke="#e2b66f" stroke-width="2"/></g>
+ <path d="M300 600V650H210L190 680H450L430 650H360V600" fill="#243a35" stroke="#b58b5b" stroke-width="3"/>
+ <path d="M0 740Q170 690 310 740T600 710" fill="none" stroke="#4ca58d" stroke-opacity=".45" stroke-width="3"/>
+</g>
+</svg>
