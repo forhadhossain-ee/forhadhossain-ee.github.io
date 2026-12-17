@@ -275,4 +275,42 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     });
 
+
+
+    // Scroll-linked cinematic narrative. Uses one lightweight local SVG panorama;
+    // no video, third-party animation library, or external media request.
+    const cinematic = document.querySelector('.cinematic-scroll');
+    if (cinematic) {
+        const stage = cinematic.querySelector('.cinematic-stage');
+        const backdrop = cinematic.querySelector('.cinematic-backdrop');
+        const panels = Array.from(cinematic.querySelectorAll('.cinematic-panel'));
+        const progressBar = document.getElementById('cinematic-progress-bar');
+        const sceneNumber = document.getElementById('scene-number');
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        let ticking = false;
+        const updateCinematic = () => {
+            const rect = cinematic.getBoundingClientRect();
+            const travel = Math.max(1, cinematic.offsetHeight - window.innerHeight);
+            const progress = Math.max(0, Math.min(1, -rect.top / travel));
+            const scene = Math.min(2, Math.floor(progress * 3));
+            const withinScene = progress >= 1 ? 1 : (progress * 3) - scene;
+            if (!reducedMotion) {
+                backdrop.style.backgroundPosition = (progress * 100).toFixed(2) + '% center';
+            }
+            panels.forEach((panel, index) => panel.classList.toggle('is-active', index === scene));
+            if (sceneNumber) sceneNumber.textContent = String(scene + 1).padStart(2, '0');
+            if (progressBar) progressBar.style.width = (progress * 100).toFixed(2) + '%';
+            ticking = false;
+        };
+        const requestUpdate = () => {
+            if (!ticking) {
+                ticking = true;
+                window.requestAnimationFrame(updateCinematic);
+            }
+        };
+        window.addEventListener('scroll', requestUpdate, { passive: true });
+        window.addEventListener('resize', requestUpdate);
+        updateCinematic();
+    }
+
 });
