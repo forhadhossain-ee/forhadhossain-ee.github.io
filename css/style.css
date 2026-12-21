@@ -1930,3 +1930,97 @@ footer a:hover { color: var(--signal) !important; }
     .reveal { opacity: 1; transform: none; transition: none; }
     .nav__indicator { transition: none; }
 }
+
+/* Personal portfolio refresh, informed by the supplied visual reference. */
+:root {
+    --canvas: #e8e8e2;
+    --surface: #f3f2ed;
+    --surface-alt: #e7e8e1;
+    --ink-strong: #172019;
+}
+
+.nav {
+    gap: 12px;
+    border: 1px solid rgba(255,255,255,.9);
+    border-radius: 999px;
+    background: rgba(251,250,246,.93);
+    box-shadow: 0 15px 38px rgba(18,33,28,.12);
+}
+.nav.is-condensed { padding: 7px 8px 7px 15px; border-radius: 999px; }
+.nav__logo { color: var(--ink-strong); font-family: var(--f-body); font-size: .9rem; }
+.nav__links { gap: 2px; padding: 4px; border-radius: 999px; background: rgba(18,33,28,.045); }
+.nav__indicator { display: none; }
+.nav__link { border-radius: 999px; color: #526057; font-size: .78rem; font-weight: 500; }
+.nav__link:hover, .nav__link.is-active { color: #fff; background: var(--forest); }
+.nav__cta { min-height: 36px; border-radius: 999px; background: var(--forest); color: #fff; }
+.nav__cta:hover { background: var(--forest-2); color: #fff; }
+.nav__burger span { background: var(--ink-strong); }
+.nav__mobile { background: rgba(251,250,246,.98); border-color: var(--line); }
+.nav__mobile a { color: var(--ink-strong); border-color: var(--line); }
+
+header#home {
+    min-height: min(820px, 100svh);
+    padding: 148px 0 50px;
+    background: radial-gradient(circle at 68% 38%, #f7f6f0, #e8e8e2 62%, #dedfd7);
+    color: var(--ink-strong);
+}
+header#home::before, header#home::after { display: none; }
+.hero-grid { grid-template-columns: minmax(0,1.05fr) minmax(0,.95fr); gap: 32px; }
+.hero-content .eyebrow { color: var(--forest-2); }
+.hero-content h1 {
+    max-width: 760px;
+    color: var(--ink-strong);
+    font-family: var(--f-body);
+    font-size: clamp(3.3rem, 6.5vw, 6.4rem);
+    font-weight: 700;
+    line-height: 1.02;
+    letter-spacing: -.075em;
+}
+.hero-content .lead { max-width: 52ch; color: #39473e; font-size: clamp(1.04rem,1.45vw,1.2rem); line-height: 1.65; }
+.hero-btns-container .btn { border-radius: 999px; font-size: .85rem; }
+.hero-btns-container .btn--on-dark { background: var(--forest); color: #fff; }
+.hero-btns-container .btn--ghost-dark { border-color: var(--line-strong); color: var(--forest); background: rgba(255,255,255,.75); }
+.hero-btns-container .btn--linkedin { display: none; }
+.hero-credentials { gap: 10px; background: none; border: 0; overflow: visible; }
+.hero-credentials li { border: 1px solid rgba(255,255,255,.9); border-radius: 14px; background: rgba(255,255,255,.58); }
+.hero-credentials strong { color: var(--forest-2); }
+.hero-credentials span { color: var(--ink-strong); }
+.hero-photo { align-self: end; }
+.hero-photo .asset-slot {
+    width: min(100%, 520px);
+    max-width: 520px;
+    height: min(68svh, 610px);
+    aspect-ratio: auto;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+}
+.hero-photo .asset-slot img { object-fit: contain; object-position: center bottom; mix-blend-mode: multiply; }
+.hero-photo .asset-slot::after { display: none; }
+.hero-photo .asset-slot:hover { box-shadow: none; transform: none; }
+.hero-photo .asset-slot:hover img { transform: none; }
+
+section#about { background: var(--surface); }
+section#about .about-grid-layout > .reveal:last-child {
+    padding: clamp(26px,4vw,50px);
+    border: 1px solid #fff;
+    border-radius: 24px;
+    background: rgba(255,255,255,.62);
+    box-shadow: 0 18px 50px rgba(18,33,28,.055);
+}
+
+@media (max-width: 820px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .hero-photo { justify-content: center; }
+    .hero-photo .asset-slot { height: min(58svh, 500px); }
+}
+@media (max-width: 600px) {
+    .nav, .nav.is-condensed { border-radius: 999px; }
+    .nav__mobile { top: 72px; border-radius: 18px; }
+    header#home { padding: 112px 0 50px; }
+    .hero-content h1 { font-size: clamp(2.85rem, 11.5vw, 4.3rem); }
+    .hero-credentials { grid-template-columns: 1fr; }
+    .hero-photo .asset-slot { width: min(100%, 350px); height: min(55svh, 420px); }
+    section#about .about-grid-layout > .reveal:last-child { padding: 24px; }
+}
