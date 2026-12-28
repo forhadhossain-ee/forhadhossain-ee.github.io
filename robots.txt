@@ -1,5 +1,3 @@
 User-agent: *
 Allow: /
-Disallow: /backups/
-
 Sitemap: https://forhadhossain.me/sitemap.xml
