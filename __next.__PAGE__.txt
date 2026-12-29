@@ -37,7 +37,7 @@ d:"$8:0:1:d:r:props:children:0:props:serverProvidedParams:params"
 25:["$","meta","19",{"name":"twitter:description","content":"Forhad Hossain, founder of AURVELLEN. Combining Qatar field experience and engineering studies with AI-assisted websites, enquiry systems and automation."}]
 26:["$","meta","20",{"name":"twitter:image","content":"https://forhadhossain.me/forhad-master.webp"}]
 27:["$","meta","21",{"name":"twitter:image:alt","content":"Forhad Hossain, founder of AURVELLEN"}]
-28:["$","link","22",{"rel":"icon","href":"/forhad-master.webp"}]
+28:["$","link","22",{"rel":"icon","href":"/forhad-favicon-v2.png"}]
 29:["$","$L2c","23",{}]
 7:300
 2b:true

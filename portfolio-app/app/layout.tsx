@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     description: DESCRIPTION,
     images: [{ url: IMAGE, alt: "Forhad Hossain, founder of AURVELLEN" }]
   },
-  icons: { icon: "/forhad-master.webp" }
+  icons: { icon: "/forhad-favicon-v2.png" }
 };
 
 const profile = {
