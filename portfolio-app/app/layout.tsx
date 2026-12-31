@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 const SITE_URL = "https://forhadhossain.me/";
-const TITLE = "Forhad Hossain | Founder, AURVELLEN | AI Business Solutions";
-const DESCRIPTION = "Forhad Hossain, founder of AURVELLEN. Combining Qatar field experience and engineering studies with AI-assisted websites, enquiry systems and automation.";
+const TITLE = "Forhad Hossain | AURVELLEN Founder & Electrical Engineering Student";
+const DESCRIPTION = "Forhad Hossain is the founder of AURVELLEN and an Electrical Engineering student at President University, Indonesia. Explore applied AI, web systems and real-world problem solving informed by Qatar site operations.";
 const IMAGE = new URL("forhad-master.webp", SITE_URL).href;
 
 export const metadata: Metadata = {
@@ -40,15 +40,6 @@ const profile = {
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "ProfilePage",
-      "@id": SITE_URL + "#profile",
-      url: SITE_URL,
-      name: TITLE,
-      description: DESCRIPTION,
-      mainEntity: { "@id": SITE_URL + "#forhad-hossain" },
-      isPartOf: { "@id": SITE_URL + "#website" }
-    },
-    {
       "@type": "Person",
       "@id": SITE_URL + "#forhad-hossain",
       name: "Forhad Hossain",
@@ -56,9 +47,10 @@ const profile = {
       image: IMAGE,
       description: DESCRIPTION,
       jobTitle: "Founder, AURVELLEN",
-      sameAs: ["https://www.linkedin.com/in/forhadhossain-ee/"],
+      sameAs: ["https://www.linkedin.com/in/forhadhossain-ee/", "https://github.com/forhadhossain-ee"],
+      affiliation: { "@id": "https://president.ac.id/#university" },
       worksFor: { "@id": "https://aurvellen.dev/#organization" },
-      knowsAbout: ["AI orchestration", "Web and application systems", "Business process automation", "Site supervision"]
+      knowsAbout: ["Electrical engineering", "Embedded systems", "Arduino", "Applied AI", "AI orchestration", "Web and application systems", "Business process automation", "Site supervision", "Real-world problem solving"]
     },
     {
       "@type": "WebSite",
@@ -68,6 +60,7 @@ const profile = {
       publisher: { "@id": SITE_URL + "#forhad-hossain" },
       inLanguage: "en"
     },
+    { "@type": "CollegeOrUniversity", "@id": "https://president.ac.id/#university", name: "President University", url: "https://president.ac.id/" },
     {
       "@type": "Organization",
       "@id": "https://aurvellen.dev/#organization",
