@@ -77,6 +77,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(profile).replace(/</g, "\\u003c") }} />
         {children}
+        <div className="site-privacy-note"><p>Website analytics: this site uses Cloudflare Web Analytics to understand page views and performance. Cloudflare states that Web Analytics does not collect or use visitors’ personal data. <a href="https://developers.cloudflare.com/web-analytics/about/">About Web Analytics</a>. Business enquiries are handled under <a href="https://aurvellen.dev/privacy-policy">AURVELLEN’s privacy policy</a>.</p></div>
+        <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: "b1648782b1d64ddfb3e2a423509bc06b" })} />
       </body>
     </html>
   );
