@@ -1,12 +1,26 @@
 "use client";
 import {useEffect,useRef} from "react";
-import * as THREE from "three";
+import type * as THREE from "three";
 
 export default function WorkflowScene({phase,labels}:{phase:number;labels:string[]}){
  const host=useRef<HTMLDivElement>(null),selected=useRef(phase);
  useEffect(()=>{selected.current=phase;},[phase]);
  useEffect(()=>{
-  const el=host.current;if(!el)return;
+  const el=host.current;
+  if(!el||typeof IntersectionObserver==="undefined"||typeof ResizeObserver==="undefined")return;
+  let disposed=false;
+  let cleanup:(()=>void)|undefined;
+  const near=new IntersectionObserver(entries=>{
+   if(disposed||!entries[entries.length-1].isIntersecting)return;
+   near.disconnect();
+   void import("three").then(three=>{
+    if(!disposed)cleanup=mountScene(el,three);
+   },()=>{/* Keep the static fallback if the chunk fails to load. */});
+  },{rootMargin:"200px 0px"});
+  near.observe(el);
+  return ()=>{disposed=true;near.disconnect();cleanup?.();};
+
+  function mountScene(el:HTMLDivElement,THREE:typeof import("three")){
   const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
   let renderer:THREE.WebGLRenderer;
   try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:"low-power"});}
@@ -52,17 +66,30 @@ export default function WorkflowScene({phase,labels}:{phase:number;labels:string
   for(let i=0;i<70;i++){const a=i*2.399963,rad=1.65+((i*17)%29)/30*2;dustPos.push(Math.cos(a)*rad,-.5+((i*11)%31)/30*1.8,Math.sin(a)*rad);}
   dustGeo.setAttribute("position",new THREE.Float32BufferAttribute(dustPos,3));
   const dust=new THREE.Points(dustGeo,new THREE.PointsMaterial({color:0xd5a77f,size:.025,transparent:true,opacity:.5,sizeAttenuation:true}));world.add(dust);
-  let px=0,py=0,visible=true,raf=0,started=performance.now();
+  let px=0,py=0,raf=0,started=performance.now();
   const resize=()=>{const w=el.clientWidth,h=el.clientHeight;if(w&&h){renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}};const ro=new ResizeObserver(resize);ro.observe(el);resize();
   const pointer=(e:PointerEvent)=>{const b=el.getBoundingClientRect();px=(e.clientX-b.left)/b.width-.5;py=(e.clientY-b.top)/b.height-.5;};
   const leave=()=>{px=0;py=0};el.addEventListener("pointermove",pointer);el.addEventListener("pointerleave",leave);
-  const observer=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;},{threshold:0});observer.observe(el);
-  function tick(now:number){raf=requestAnimationFrame(tick);if(!visible)return;const t=(now-started)/1000;
+  const observer=new IntersectionObserver(entries=>{
+   cancelAnimationFrame(raf);
+   if(!disposed&&entries[entries.length-1].isIntersecting)raf=requestAnimationFrame(tick);
+  });
+  observer.observe(el);
+  function tick(now:number){const t=(now-started)/1000;
    if(!reduce){world.rotation.y+=((px*.38)+Math.sin(t*.45)*.07-world.rotation.y)*.035;world.rotation.x+=((-py*.17)-world.rotation.x)*.04;core.rotation.y=t*.43;core.rotation.x=Math.sin(t*.55)*.13;core.position.y=.18+Math.sin(t*1.2)*.1;dust.rotation.y=t*.045;}
    platforms.forEach((p,i)=>{const active=i===selected.current;p.position.y+=((active?-.56:-.83)-p.position.y)*.09;indicators[i].material.emissiveIntensity+=( (active?2.4:.12)-indicators[i].material.emissiveIntensity)*.08;wireMaterials[i].opacity+=( (active?1:.22)-wireMaterials[i].opacity)*.1;});
-   renderer.render(scene,camera);el!.dataset.rendered="true";
+   renderer.render(scene,camera);
+   if(!el.dataset.rendered)el.dataset.rendered="true";
+   raf=requestAnimationFrame(tick);
   }
-  raf=requestAnimationFrame(tick);return()=>{cancelAnimationFrame(raf);ro.disconnect();observer.disconnect();el.removeEventListener("pointermove",pointer);el.removeEventListener("pointerleave",leave);scene.traverse(obj=>{if(obj instanceof THREE.Mesh||obj instanceof THREE.Line||obj instanceof THREE.Points){obj.geometry.dispose();const mats=Array.isArray(obj.material)?obj.material:[obj.material];mats.forEach(m=>m.dispose());}});renderer.dispose();if(renderer.domElement.parentElement===el)el.removeChild(renderer.domElement);};
+  return ()=>{
+   cancelAnimationFrame(raf);
+   ro.disconnect();observer.disconnect();
+   el.removeEventListener("pointermove",pointer);el.removeEventListener("pointerleave",leave);
+   scene.traverse(obj=>{if(obj instanceof THREE.Mesh||obj instanceof THREE.Line||obj instanceof THREE.Points){obj.geometry.dispose();const mats=Array.isArray(obj.material)?obj.material:[obj.material];mats.forEach(m=>m.dispose());}});
+   renderer.dispose();renderer.domElement.remove();delete el.dataset.rendered;
+  };
+  }
  },[]);
  return <div className="scene-3d" aria-label="Interactive 3D concept showing the four stages of my AI-assisted solution workflow">
    <div className="scene-heading"><span className="scene-live"><i/> INTERACTIVE MODEL</span><small>AI-ASSISTED WORKFLOW</small></div>
