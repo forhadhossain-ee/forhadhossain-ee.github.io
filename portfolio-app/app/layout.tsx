@@ -3,7 +3,7 @@ import "./globals.css";
 
 const SITE_URL = "https://forhadhossain.me/";
 const TITLE = "Forhad Hossain | AURVELLEN Founder & Electrical Engineering Student";
-const DESCRIPTION = "Forhad Hossain is the founder of AURVELLEN and an Electrical Engineering student at President University, Indonesia. Explore applied AI, web systems and real-world problem solving informed by Qatar site operations.";
+const DESCRIPTION = "Forhad Hossain is an Electrical Engineering student at President University, Indonesia, and founder of AURVELLEN. He builds practical business solutions through Applied AI, informed by site supervision in Qatar.";
 const IMAGE = new URL("forhad-master.webp", SITE_URL).href;
 
 export const metadata: Metadata = {
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     locale: "en_US",
     firstName: "Forhad",
     lastName: "Hossain",
-    images: [{ url: IMAGE, width: 1100, height: 1100, alt: "Forhad Hossain, founder of AURVELLEN" }]
+    images: [{ url: IMAGE, width: 800, height: 800, alt: "Forhad Hossain, founder of AURVELLEN" }]
   },
   twitter: {
     card: "summary_large_image",
