@@ -13,7 +13,7 @@ const phases = [
 const links=[["Work","work"],["Approach","approach"],["About","about"],["Field Notes","/blog/"],["Contact","contact"]];
 function Arrow({diag=false}:{diag?:boolean}){return <span aria-hidden="true">{diag?"↗":"→"}</span>}
 export default function Home(){
-  const root=useRef<HTMLElement>(null),hero=useRef<HTMLElement>(null),canvas=useRef<HTMLCanvasElement>(null),portrait=useRef<HTMLDivElement>(null),progress=useRef<HTMLDivElement>(null);
+  const root=useRef<HTMLElement>(null),hero=useRef<HTMLElement>(null),portrait=useRef<HTMLImageElement>(null),progress=useRef<HTMLDivElement>(null);
   const [phase,setPhase]=useState(0),[menu,setMenu]=useState(false);
   useLayoutEffect(()=>{
     gsap.registerPlugin(ScrollTrigger);
@@ -28,32 +28,22 @@ export default function Home(){
     return ()=>ctx.revert();
   },[]);
   useEffect(()=>{
-    const reduce=matchMedia("(prefers-reduced-motion: reduce)");
-    if(reduce.matches)return;
-    const c=canvas.current, p=portrait.current, h=hero.current;if(!c||!p||!h)return;
-    const ctx=c.getContext("2d",{alpha:false});if(!ctx)return;
-    const count=49, cell=640, per=8;let shown=-1,target=0,position=0,raf=0,last=0;
-    const images=Array.from({length:7},(_,i)=>{const x=new Image();x.src="/pose-atlas-"+String(i).padStart(2,"0")+".webp";return x;});
-    const master=new Image();master.src="/forhad-master.webp";
-    function paint(n:number,alpha:number){
-      ctx!.globalAlpha=alpha;
-      if(n===48&&master.complete&&master.naturalWidth){ctx!.drawImage(master,0,0,640,640);return true;}
-      const a=images[Math.floor(n/per)];if(!a?.complete||!a.naturalWidth)return false;
-      const off=n%per;ctx!.drawImage(a,off%4*cell,Math.floor(off/4)*cell,cell,cell,0,0,640,640);return true;
-    }
-    function draw(n:number){
-      if(Math.abs(n-shown)<.012)return;
-      const a=Math.floor(n),b=Math.min(48,a+1),mix=n-a;
-      if(!paint(a,1))return;
-      if(mix>.015&&a!==b)paint(b,mix);
-      ctx!.globalAlpha=1;shown=n;c!.dataset.frame=String(Math.round(n));p!.classList.add("ready");
-    }
-    function measure(){const y=window.scrollY;target=Math.min(48,Math.max(0,y/Math.max(1,h!.offsetHeight-innerHeight)*48));if(progress.current)progress.current.style.transform="scaleX("+Math.min(1,y/Math.max(1,document.documentElement.scrollHeight-innerHeight))+")";}
-    function tick(now:number){raf=0;const elapsed=last?Math.min(50,now-last):16.7;last=now;position+=(target-position)*(1-Math.exp(-elapsed/65));if(Math.abs(target-position)<.025)position=target;draw(position);if(position!==target)raf=requestAnimationFrame(tick);}
-    const schedule=()=>{measure();if(!raf){last=0;raf=requestAnimationFrame(tick);}};
-    images.forEach(i=>i.onload=()=>{shown=-1;draw(position);});master.onload=()=>{shown=-1;draw(position);};
-    addEventListener("scroll",schedule,{passive:true});addEventListener("resize",schedule);measure();position=target;draw(position);
-    return()=>{removeEventListener("scroll",schedule);removeEventListener("resize",schedule);cancelAnimationFrame(raf);images.forEach(i=>i.onload=null);master.onload=null;};
+    const image=portrait.current,h=hero.current;if(!image||!h)return;
+    const reduce=window.matchMedia("(prefers-reduced-motion: reduce)");
+    let raf=0;
+    const update=()=>{
+      raf=0;
+      const y=window.scrollY;
+      const heroProgress=Math.min(1,Math.max(0,y/Math.max(1,h.offsetHeight-innerHeight)));
+      // One approved portrait at every scroll position. Motion changes only its scale, never its pixels/source.
+      if(reduce.matches)image.style.removeProperty("transform");
+      else image.style.transform=`scale(${1+heroProgress*.025})`;
+      if(progress.current)progress.current.style.transform="scaleX("+Math.min(1,y/Math.max(1,document.documentElement.scrollHeight-innerHeight))+")";
+    };
+    const schedule=()=>{if(!raf)raf=requestAnimationFrame(update);};
+    addEventListener("scroll",schedule,{passive:true});addEventListener("resize",schedule);
+    reduce.addEventListener("change",schedule);update();
+    return()=>{removeEventListener("scroll",schedule);removeEventListener("resize",schedule);reduce.removeEventListener("change",schedule);cancelAnimationFrame(raf);};
   },[]);
   return <main ref={root}>
     <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify({"@context":"https://schema.org","@type":"ProfilePage","@id":"https://forhadhossain.me/#profile","url":"https://forhadhossain.me/","name":"Forhad Hossain — Founder of AURVELLEN and Electrical Engineering student","mainEntity":{"@id":"https://forhadhossain.me/#forhad-hossain"},"isPartOf":{"@id":"https://forhadhossain.me/#website"}})}}/>
@@ -62,7 +52,7 @@ export default function Home(){
       <a className="nav-cta" href="#contact">Let's talk <Arrow diag/></a><button className="mobile-menu" aria-label={menu?"Close menu":"Open menu"} aria-expanded={menu} onClick={()=>setMenu(!menu)}>{menu?"×":"☰"}</button><div className="progress" ref={progress}/></header>
     <section id="home" ref={hero} className="hero-track">
       <div className="hero-sticky">
-        <div className="portrait-wrap" ref={portrait}><img className="portrait-fallback" src="/pose-start.webp" alt="Forhad Hossain, founder of AURVELLEN"/><canvas ref={canvas} width="640" height="640" aria-hidden="true"/></div>
+        <div className="portrait-wrap"><img ref={portrait} className="portrait-fallback" src="/forhad-master.webp" alt="Forhad Hossain, founder of AURVELLEN" fetchPriority="high"/></div>
         <div className="hero-gradient"/>
         <div className="hero-copy"><div className="overline"><span className="status-dot"/> FOUNDER OF AURVELLEN · APPLIED AI</div><h1>Real problems.<br/><em>Practical</em><br/>solutions.</h1><p>I'm Forhad Hossain, founder of AURVELLEN, Electrical Engineering student and former site supervisor in Qatar. I help businesses save time &amp; grow with AI by building practical solutions.</p><div className="hero-actions"><a className="button primary" href="#work">Explore my work <Arrow/></a><a className="textlink" href="#contact">Get in touch <Arrow diag/></a></div></div>
         <div className="hero-index"><span>01 / INTRODUCTION</span><span>SCROLL TO EXPLORE <b>↓</b></span></div>
